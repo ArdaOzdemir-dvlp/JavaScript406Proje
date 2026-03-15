@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr"
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>HESAPLAMA SİTESİ</title>
+</head>
+
+<body style="background-color: #cdcdcd; font-size: 100%;">
+    <h1 align="center" >HESAPLAMA SİTESİ</h1>
+
+    <div class="butonlar" style="display: flex; justify-content: left; gap: 5%; font-size: 100%; width: auto;">
+        <div class="islemKategorileri" style="display: flex; flex-direction: column;  gap: 1%; width: 47%; left: auto;">
+            <h2 style="display: flex; flex-direction: column; align-self: center;">İşlem Kategorileri</h2>
+            <button style="font-size: 100%;" onclick="showCategory('temelMatematik')">Temel Matematik</button>
+            <button style="font-size: 100%;" onclick="showCategory('istatistikVeSayisalIslemler')">İstatistik ve Sayısal İşlemler</button>
+            <button style="font-size: 100%;" onclick="showCategory('trigonometriVeLogaritma')">Trigonometri ve Logaritma</button>
+            <button style="font-size: 100%;" onclick="showCategory('alanHesaplama')">Alan Hesaplama</button>
+
+            <div class="kisayollar" style="display: flex; justify-content: left; margin-top: 10px;">
+                <div>
+                    <p><strong>Tuş Kısayolları:</strong></p>
+                    <ul style="font-weight: bold;">
+                        <li>Ekle: "+" ya da "Boşluk" Tuşu</li>
+                        <li>Hesapla: "Enter"</li>
+                        <li>Geri Al: "*"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="temelMatematik" style="display: none; flex-direction: column; font-size: 100%; gap: 1%; width: 47%;">
+            <h2 style="display: flex; flex-direction: column; align-self: center;">Temel Matematik</h2>
+            <button style="font-size: 100%;" onclick="toplama()">Toplama (+)</button>
+            <button style="font-size: 100%;" onclick="cikarma()">Çıkarma (-)</button>
+            <button style="font-size: 100%;" onclick="carpma()">Çarpma (×)</button>
+            <button style="font-size: 100%;" onclick="bolme()">Bölme (÷)</button>
+            <button style="font-size: 100%;" onclick="usAlma()">Üs Alma (ⁿ)</button>
+            <button style="font-size: 100%;" onclick="karekokAlma()">Karekök Alma (√)</button>
+            <button style="font-size: 100%;" onclick="mutlakDeger()">Mutlak Değer |x|</button>
+            <button style="font-size: 100%;" onclick="faktoriyel()">Faktöriyel (!)</button>
+        </div>
+
+        <div class="istatistikVeSayisalIslemler" style="display: none; flex-direction: column; font-size: 100%; gap: 1%; width: 47%;">
+            <h2 style="display: flex; flex-direction: column; align-self: center;">İstatistik ve Sayısal İşlemler</h2>
+            <button style="font-size: 100%;" onclick="ortalama()">Ortalama</button>
+            <button style="font-size: 100%;" onclick="maxDeger()">Maksimum Değer</button>
+            <button style="font-size: 100%;" onclick="minDeger()">Minimum Değer</button>
+            <button style="font-size: 100%;" onclick="sayilarinToplami()">Sayıların Toplamını</button>
+            <button style="font-size: 100%;" onclick="sayilarinCarpimi()">Sayıların Çarpımını</button>
+            <button style="font-size: 100%;" onclick="medyan()">Medyan (Ortanca Sayı)</button>
+            <button style="font-size: 100%;" onclick="sapma()">Standart Sapma</button>
+        </div>
+        
+        <div class="trigonometriVeLogaritma" style="display: none; flex-direction: column; font-size: 100%; gap: 1%; width: 47%;">
+            <h2 style="display: flex; flex-direction: column; align-self: center;">Trigonometri ve Logaritma</h2>
+            <button style="font-size: 100%;" onclick="sinus()">Sinüs</button>
+            <button style="font-size: 100%;" onclick="kosinus()">Kosinüs</button>
+            <button style="font-size: 100%;" onclick="tanjant()">Tanjant</button>
+            <button style="font-size: 100%;" onclick="kotanjant()">Kotanjant</button>
+            <button style="font-size: 100%;" onclick="dogalLogaritma()">Doğal Logaritma (ln)</button>
+            <button style="font-size: 100%;" onclick="onTabanliLogaritma()">10 Tabanlı Logaritma</button>
+            <button style="font-size: 100%;" onclick="ikiTabanliLogaritma()">2 Tabanlı Logaritma</button>
+            <button style="font-size: 100%;" onclick="radyan()">Radyan Dönüşümü</button>
+            <button style="font-size: 100%;" onclick="derece()">Derece Dönüşümü</button>
+        </div>
+
+        <div class="alanHesaplama" style="display: none; flex-direction: column; font-size: 100%; gap: 1%; width: 47%;">
+            <h2 style="display: flex; flex-direction: column; align-self: center;">Alan Hesaplama</h2>
+            <button style="font-size: 100%;" onclick="kare()">Kare</button>
+            <button style="font-size: 100%;" onclick="dikdortgen()">Dikdörtgen</button>
+            <button style="font-size: 100%;" onclick="daire()">Daire</button>
+            <button style="font-size: 100%;" onclick="ucgen()">Üçgen</button>
+            <button style="font-size: 100%;" onclick="paralelkenar()">Paralelkenar</button>
+            <button style="font-size: 100%;" onclick="yamuk()">Yamuk</button>
+            <button style="font-size: 100%;" onclick="elips()">Elips</button>
+        </div>
+    </div>
+
+    <div class="container" 
+     style="display: flex; justify-content: left; align-items: flex-start; margin: 3%;">
+
+  <div id="icerik"
+       style="border: 1px solid #8f8f8f; height: auto; padding: 5%; width: 90%; margin-top: 20px;">
+    <p style="font-size: 100%;">İşlem alanı.</p>
+  </div>
+</div>
+
+    </div>
+    <script>
+    function showCategory(categoryName) {
+      // Tüm kategorileri gizle
+      document.querySelectorAll('.temelMatematik, .istatistikVeSayisalIslemler, .trigonometriVeLogaritma, .alanHesaplama')
+        .forEach(div => div.style.display = 'none');
+
+      // Seçilen kategoriyi göster
+      const selected = document.querySelector('.' + categoryName);
+      if (selected) {
+        selected.style.display = 'flex';
+      }
+    }
+  </script>
+
+<script src="./main.js"></script>
+
+</body>
+</html>
